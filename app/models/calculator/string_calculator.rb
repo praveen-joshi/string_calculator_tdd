@@ -13,6 +13,11 @@ module Calculator
 
       all_numbers = all_numbers.gsub(/[\n#{Regexp.escape(delimiter)}]/, ",")
       all_numbers = all_numbers.split(',').map(&:to_i)
+      negative_values = all_numbers.select { |n| n < 0 }
+      if negative_values.present?
+        raise "negative numbers not allowed #{negative_values.join(',')}"
+      end
+
       all_numbers.sum
     end
   end
