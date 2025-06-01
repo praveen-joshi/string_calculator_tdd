@@ -24,5 +24,9 @@ RSpec.describe Calculator::StringCalculator do
 		it "should handle newlines between numbers" do
 			expect(described_class.add("1\n2,10")).to eq(13)
 		end
+
+		it 'returns the sum when a custom delimiter is provided' do
+			expect(described_class.add("//;\n1;2")).to eq(3)
+		end
   end
 end
