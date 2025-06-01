@@ -20,5 +20,9 @@ RSpec.describe Calculator::StringCalculator do
 		it "returns the sum of multiple comma separated numbers" do
       expect(described_class.add("1,3,4")).to eq(8)
 		end
+
+		it "should handle newlines between numbers" do
+			expect(described_class.add("1\n2,10")).to eq(13)
+		end
   end
 end
