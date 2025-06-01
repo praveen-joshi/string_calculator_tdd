@@ -6,5 +6,10 @@ RSpec.describe Calculator::StringCalculator do
       result = described_class.add('')
       expect(result).to eq(0)
     end
+
+		it 'returns the same number for a single number' do
+			expect(described_class.add('1')).to eq(1)
+			expect(described_class.add('5')).to eq(5)
+		end
   end
 end
